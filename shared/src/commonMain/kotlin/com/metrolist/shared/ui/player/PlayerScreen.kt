@@ -1910,6 +1910,24 @@ fun PlayerScreen(
                                 .background(backgroundColor),
                     )
 
+                    // Dual-player design sheet gradients (green / red-grey), behind all content.
+                    if (playerType == PlayerType.DUAL_GREEN || playerType == PlayerType.DUAL_RED) {
+                        Box(
+                            modifier =
+                                Modifier
+                                    .fillMaxSize()
+                                    .background(
+                                        Brush.verticalGradient(
+                                            if (playerType == PlayerType.DUAL_GREEN) {
+                                                listOf(Color(0xFF124246), Color(0xFF0B2D30), Color.Black)
+                                            } else {
+                                                listOf(Color(0xFF3C3E45), Color(0xFF2C2E33), Color(0xFF1C1D21))
+                                            },
+                                        ),
+                                    ),
+                        )
+                    }
+
                     if (isPlayerContentVisible && !isFullscreen) {
                         Box(Modifier.fillMaxSize()) {
                             if (playerBackground == PlayerBackgroundStyle.BLURRED_ARTWORK && currentSong?.displayThumbnail != null) {
@@ -3330,7 +3348,7 @@ fun PlayerScreen(
                                                     )
                                                 }
 
-                                                PlayerType.MODERN -> {
+                                                PlayerType.MODERN, PlayerType.DUAL_GREEN, PlayerType.DUAL_RED -> {
                                                     PlayerPrimaryControls(
                                                         isPlaying = isPlaying,
                                                         isLoading = isPlayerLoading && contentActive,
@@ -3560,6 +3578,71 @@ fun PlayerScreen(
                                         }
                                     }
                                 }
+                            }
+                        }
+                    }
+
+                    // Dual-player mode switcher + Bengali translation toggle.
+                    if (!useLandscapeLayout && !queueCoversPlayer) {
+                        Row(
+                            modifier =
+                                Modifier
+                                    .align(Alignment.TopCenter)
+                                    .windowInsetsPadding(playerSystemBars().only(WindowInsetsSides.Top))
+                                    .padding(top = 6.dp)
+                                    .zIndex(5f)
+                                    .background(Color.Black.copy(alpha = 0.42f), RoundedCornerShape(999.dp))
+                                    .padding(2.dp),
+                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            listOf(PlayerType.DUAL_GREEN to "Green", PlayerType.DUAL_RED to "Red").forEach { (type, label) ->
+                                val selected = playerType == type
+                                Text(
+                                    text = label,
+                                    color =
+                                        if (selected) {
+                                            if (type == PlayerType.DUAL_GREEN) Color.Black else Color.White
+                                        } else {
+                                            Color.White.copy(alpha = 0.72f)
+                                        },
+                                    fontWeight = FontWeight.Bold,
+                                    modifier =
+                                        Modifier
+                                            .background(
+                                                if (selected) {
+                                                    if (type == PlayerType.DUAL_GREEN) Color(0xFF1ED760) else Color(0xFFFA243C)
+                                                } else {
+                                                    Color.Transparent
+                                                },
+                                                RoundedCornerShape(999.dp),
+                                            ).clickable { Settings.shared.playerType = type }
+                                            .padding(horizontal = 12.dp, vertical = 5.dp),
+                                )
+                            }
+                            if (uiState.isLyricsVisible) {
+                                val bnOn = Settings.shared.lyricsShowTranslations && Settings.shared.lyricsAiTargetLanguage == "bn"
+                                Text(
+                                    text = "文A বাংলা",
+                                    color = if (bnOn) Color.Black else Color.White,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier =
+                                        Modifier
+                                            .background(
+                                                if (bnOn) Color(0xFF1ED760) else Color.White.copy(alpha = 0.14f),
+                                                RoundedCornerShape(999.dp),
+                                            ).clickable {
+                                                if (bnOn) {
+                                                    Settings.shared.lyricsShowTranslations = false
+                                                    viewModel.setManualLyricsTranslation(false)
+                                                } else {
+                                                    Settings.shared.lyricsAiTargetLanguage = "bn"
+                                                    Settings.shared.lyricsAiProvider = "Google Translate"
+                                                    Settings.shared.turnOnLyricsTranslation()
+                                                    viewModel.setManualLyricsTranslation(true)
+                                                }
+                                            }.padding(horizontal = 12.dp, vertical = 5.dp),
+                                )
                             }
                         }
                     }
