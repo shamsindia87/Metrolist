@@ -27,14 +27,14 @@ private val LightColors =
 
 private val DarkColors =
     darkColorScheme(
-        primary = Color(0xFF81C784),
+        primary = Color(0xFF1DB954),
         onPrimary = Color.Black,
-        secondary = Color(0xFFA5D6A7),
+        secondary = Color(0xFF1ED760),
         onSecondary = Color.Black,
-        background = Color(0xFF101010),
-        onBackground = Color(0xFFEFEFEF),
+        background = Color(0xFF121212),
+        onBackground = Color.White,
         surface = Color(0xFF121212),
-        onSurface = Color(0xFFEFEFEF),
+        onSurface = Color.White,
         error = Color(0xFFCF6679),
         onError = Color.Black,
     )

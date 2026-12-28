@@ -42,7 +42,7 @@ import com.metrolist.shared.utils.artworkColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-val DefaultThemeColor = Color(0xFF6750A4)
+val DefaultThemeColor = Color(0xFF1DB954)
 
 /** Not static: only the player reads it, and a static local would recompose the whole app on each track change. */
 val LocalPlayerDarkThemeColorScheme = compositionLocalOf<ColorScheme?> { null }
@@ -159,6 +159,7 @@ fun themeColorScheme(
     val contrast = contrastLevel.takeIf { it.isFinite() }?.coerceIn(0.0, 1.0) ?: 0.0
     val style = resolvePaletteStyle(paletteStyle, seed ?: DefaultThemeColor, seedFromArtwork)
     val scheme = generatedColorScheme(seed ?: DefaultThemeColor, isDark, style, contrast)
+    if (isDark) return scheme.spotifyLikeDark()
     if (seed == DefaultThemeColor || scheme.isLegible(isDark)) return scheme
     Logger.w("Theme", "Generated $paletteStyle palette is illegible; using the default seed")
     return generatedColorScheme(DefaultThemeColor, isDark, style, contrast)
@@ -234,6 +235,33 @@ private fun generatedColorScheme(
         style = style,
         contrastLevel = contrastLevel,
         specVersion = ColorSpec.SpecVersion.SPEC_2025,
+    )
+
+// Spotify-style (no name/logo/trademark): near-black surfaces, vivid green accent, white/grey text.
+fun ColorScheme.spotifyLikeDark() =
+    copy(
+        primary = Color(0xFF1DB954),
+        onPrimary = Color.Black,
+        primaryContainer = Color(0xFF1DB954),
+        onPrimaryContainer = Color.Black,
+        secondary = Color(0xFF1ED760),
+        onSecondary = Color.Black,
+        tertiary = Color(0xFF1DB954),
+        background = Color(0xFF121212),
+        onBackground = Color.White,
+        surface = Color(0xFF121212),
+        onSurface = Color.White,
+        surfaceVariant = Color(0xFF232323),
+        onSurfaceVariant = Color(0xFFB3B3B3),
+        surfaceDim = Color(0xFF0A0A0A),
+        surfaceBright = Color(0xFF2A2A2A),
+        surfaceContainerLowest = Color.Black,
+        surfaceContainerLow = Color(0xFF181818),
+        surfaceContainer = Color(0xFF1F1F1F),
+        surfaceContainerHigh = Color(0xFF282828),
+        surfaceContainerHighest = Color(0xFF333333),
+        outline = Color(0xFF535353),
+        outlineVariant = Color(0xFF2A2A2A),
     )
 
 fun ColorScheme.pureBlack() =
