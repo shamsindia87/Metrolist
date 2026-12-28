@@ -661,6 +661,8 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 SettingsChoice(PlayerType.MODERN.name, stringResource(Res.string.player_type_modern)),
                 SettingsChoice(PlayerType.VINTAGE.name, stringResource(Res.string.player_type_vintage)),
                 SettingsChoice(PlayerType.CLASSIC.name, stringResource(Res.string.player_type_classic)),
+                SettingsChoice(PlayerType.DUAL_GREEN.name, "Dual Green"),
+                SettingsChoice(PlayerType.DUAL_RED.name, "Dual Red"),
             )
         val selectedPlayerType = settings.playerType
         val playerBackgroundChoices =
@@ -754,7 +756,7 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                         checked = settings.immersivePlayer,
                     ) { settings.immersivePlayer = it }
                 }
-                if (selectedPlayerType == PlayerType.MODERN) {
+                if (selectedPlayerType == PlayerType.MODERN || selectedPlayerType == PlayerType.DUAL_GREEN || selectedPlayerType == PlayerType.DUAL_RED) {
                     switch(
                         id = "roundedPlayButton",
                         title = stringResource(Res.string.use_rounded_rect_play_button),
