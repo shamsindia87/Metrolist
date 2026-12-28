@@ -42,6 +42,7 @@ import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SearchBarValue
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberSearchBarState
 import androidx.compose.runtime.Composable
@@ -308,10 +309,10 @@ fun SearchBar(
         if (!isWide && !isTv) {
             val searchBarColors =
                 SearchBarDefaults.colors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    containerColor = Color.White,
                 )
             Surface(
-                shape = SearchBarDefaults.inputFieldShape,
+                shape = RoundedCornerShape(8.dp),
                 content = {
                     SearchBarDefaults.InputField(
                         textFieldState = textFieldState,
@@ -358,7 +359,22 @@ fun SearchBar(
                                 }
                             }
                         },
-                        colors = searchBarColors.inputFieldColors,
+                        colors =
+                            TextFieldDefaults.colors(
+                                focusedTextColor = Color.Black,
+                                unfocusedTextColor = Color.Black,
+                                focusedContainerColor = Color.White,
+                                unfocusedContainerColor = Color.White,
+                                focusedPlaceholderColor = Color(0xFF555555),
+                                unfocusedPlaceholderColor = Color(0xFF555555),
+                                focusedLeadingIconColor = Color.Black,
+                                unfocusedLeadingIconColor = Color.Black,
+                                focusedTrailingIconColor = Color.Black,
+                                unfocusedTrailingIconColor = Color.Black,
+                                focusedIndicatorColor = Color.Transparent,
+                                unfocusedIndicatorColor = Color.Transparent,
+                                cursorColor = Color(0xFF1DB954),
+                            ),
                     )
                 },
                 modifier = Modifier.fillMaxWidth(),
