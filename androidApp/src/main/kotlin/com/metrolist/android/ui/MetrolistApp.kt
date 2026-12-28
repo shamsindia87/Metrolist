@@ -205,6 +205,7 @@ import com.metrolist.android.ui.screens.HistoryScreen
 import com.metrolist.android.ui.screens.HomeScreen
 import com.metrolist.android.ui.screens.HomeSectionScreen
 import com.metrolist.android.ui.screens.IntegrationsScreen
+import com.metrolist.android.ui.screens.CreatePlaylistScreen
 import com.metrolist.android.ui.screens.LibraryScreen
 import com.metrolist.android.ui.screens.LoginScreen
 import com.metrolist.android.ui.screens.PlaylistScreen
@@ -478,8 +479,8 @@ fun MetrolistApp(
             .value
             .takeIf { songArtworkColorsEnabled }
     MetrolistTheme(
-        darkTheme = darkTheme,
-        dynamicColor = materialYouEnabled && hasDynamicColorSdk && artworkSeedColor == null,
+        darkTheme = true, // Spotify-style theme: always dark
+        dynamicColor = false,
         themeColor =
             resolveThemeSeedColor(
                 materialYouEnabled = materialYouEnabled,
@@ -501,7 +502,7 @@ fun MetrolistApp(
             onRejectPairing = AndroidDeviceConnect.manager::rejectPairing,
         )
         val initialStartRoute = remember { resolveAndPersistStartupScreen() }
-        val topLevelRoutes = remember { setOf(Screen.Home, Screen.Search, Screen.Library, Screen.EasterEgg) }
+        val topLevelRoutes = remember { setOf(Screen.Home, Screen.Search, Screen.Library, Screen.Settings, Screen.CreatePlaylist, Screen.EasterEgg) }
         val navigationState =
             key(navigationSaveKey) {
                 rememberNavigationState(
@@ -874,7 +875,7 @@ fun MetrolistApp(
         val immersiveContent = remember { mutableStateOf(false) }
         val shouldRenderMiniPlayer = shouldShowMiniPlayer && !shouldHideMiniPlayerForIme
 
-        val topLevelScreens = remember { setOf(Screen.Home, Screen.Library, Screen.EasterEgg) }
+        val topLevelScreens = remember { setOf(Screen.Home, Screen.Library, Screen.Settings, Screen.CreatePlaylist, Screen.EasterEgg) }
         val shouldShowTopBar =
             navigationState.topLevelRoute in topLevelScreens && currentRoute in topLevelScreens
 
@@ -2634,7 +2635,7 @@ fun resolveAndPersistStartupScreen(): Screen {
 
 fun NavKey.isVisibleNavigationScreen(): Boolean =
     when (this) {
-        Screen.Home, Screen.Search, Screen.Library, Screen.EasterEgg -> true
+        Screen.Home, Screen.Search, Screen.Library, Screen.Settings, Screen.CreatePlaylist, Screen.EasterEgg -> true
         else -> false
     }
 
@@ -2730,11 +2731,19 @@ fun getEntryProvider(
                 onNavigateToPlaylist = { id, thumbnail -> navigator.navigate(Screen.Playlist(id, thumbnailHint = thumbnail)) },
                 onNavigateToPodcast = { podcastId -> navigator.navigate(Screen.Podcast(podcastId)) },
                 onNavigateToPlaylistImport = { navigator.navigate(Screen.PlaylistImport) },
+                onNavigateToDownloads = { navigator.navigate(Screen.Downloads) },
                 onNavigateToAutoPlaylist = { type ->
                     // Keep podcast auto playlists on the Library stack so Back returns to the podcast library.
                     navigator.navigate(Screen.Library)
                     navigator.navigate(Screen.AutoPlaylist(type))
                 },
+            )
+        }
+
+        entry<Screen.CreatePlaylist>(metadata = navTabMetadata) {
+            CreatePlaylistScreen(
+                viewModel = libraryViewModel,
+                onCreated = { navigator.navigateToRoot(Screen.Library) },
             )
         }
 

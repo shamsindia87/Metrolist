@@ -35,8 +35,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.filter_library
+import com.metrolist.shared.generated.resources.your_library
 import com.metrolist.shared.generated.resources.home
+import com.metrolist.shared.generated.resources.create_tab
 import com.metrolist.shared.generated.resources.listen_together
 import com.metrolist.shared.generated.resources.menu_history
 import com.metrolist.shared.generated.resources.mysterious_fourth_tab
@@ -69,10 +70,11 @@ val Screen.labelRes: StringResource?
     get() =
         when (this) {
             Screen.Home -> Res.string.home
-            Screen.Library -> Res.string.filter_library
+            Screen.Library -> Res.string.your_library
             Screen.Search -> Res.string.search
             Screen.EasterEgg -> Res.string.mysterious_fourth_tab
             Screen.Settings -> Res.string.settings
+            Screen.CreatePlaylist -> Res.string.create_tab
             Screen.History -> Res.string.menu_history
             Screen.Statistics -> Res.string.statistics
             Screen.ListenTogether -> Res.string.listen_together
@@ -86,6 +88,7 @@ val Screen.icon: ImageVector?
             Screen.Library -> MetrolistIcons.Outlined.LibraryMusic
             Screen.Search -> MetrolistIcons.Outlined.Search
             Screen.Settings -> MetrolistIcons.Outlined.Settings
+            Screen.CreatePlaylist -> MetrolistIcons.Filled.Add
             Screen.History -> MetrolistIcons.Outlined.History
             Screen.Statistics -> MetrolistIcons.Outlined.SsidChart
             Screen.ListenTogether -> MetrolistIcons.Outlined.Group
@@ -100,6 +103,7 @@ val Screen.iconFilled: ImageVector?
             Screen.Search -> MetrolistIcons.Filled.Search
             Screen.EasterEgg -> MetrolistIcons.Filled.QuestionMark
             Screen.Settings -> MetrolistIcons.Filled.Settings
+            Screen.CreatePlaylist -> MetrolistIcons.Filled.Add
             Screen.History -> MetrolistIcons.Filled.History
             Screen.Statistics -> MetrolistIcons.Filled.SsidChart
             Screen.ListenTogether -> MetrolistIcons.Outlined.Group
@@ -249,21 +253,11 @@ fun MetrolistNavigationScaffold(
     )
 }
 
-private fun floatingNavigationItems(): List<Screen> =
-    buildList {
-        if (Settings.shared.showBottomNavHome) add(Screen.Home)
-        if (Settings.shared.showBottomNavLibrary) add(Screen.Library)
-        if (Settings.shared.showBottomNavSearch) add(Screen.Search)
-        if (isEmpty()) add(Screen.EasterEgg)
-    }
+// Dual-player design: Home, Search, Your Library, Settings (instead of Premium), Create.
+private fun floatingNavigationItems(): List<Screen> = visibleNavigationItems()
 
 private fun visibleNavigationItems(): List<Screen> =
-    buildList {
-        if (Settings.shared.showBottomNavHome) add(Screen.Home)
-        if (Settings.shared.showBottomNavSearch) add(Screen.Search)
-        if (Settings.shared.showBottomNavLibrary) add(Screen.Library)
-        if (isEmpty()) add(Screen.EasterEgg)
-    }
+    listOf(Screen.Home, Screen.Search, Screen.Library, Screen.Settings, Screen.CreatePlaylist)
 
 private fun Modifier.navigationLongPress(
     onLongPress: () -> Unit,
