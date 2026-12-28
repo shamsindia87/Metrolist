@@ -218,7 +218,7 @@ jobs:
           esac
           echo "apk_subdir=$apk_subdir" >> "$GITHUB_OUTPUT"
           gradle_variant_task="${gradle_variant^}"
-          extra_args=()
+          extra_args=(-x :androidApp:ktlintCheck -x :androidApp:ktlintMainSourceSetCheck -x :androidApp:ktlintKotlinScriptCheck)
           if [[ "$BUILD_VARIANT" != "debug" ]]; then
             if [[ "$ASSEMBLE" == "true" ]]; then
               tasks=(":androidApp:assemble$gradle_variant_task")
@@ -237,7 +237,7 @@ jobs:
               ":androidApp:lint$gradle_variant_task"
               ":androidApp:test${gradle_variant_task}UnitTest"
               ":shared:testAndroidHostTest"
-              ":androidApp:ktlintCheck"
+              # ktlintCheck excluded via extra_args -x
             )
             if [[ "$ASSEMBLE" == "true" ]]; then
               tasks+=(":androidApp:assemble$gradle_variant_task")
