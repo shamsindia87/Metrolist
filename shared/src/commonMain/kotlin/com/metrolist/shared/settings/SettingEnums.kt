@@ -186,6 +186,9 @@ enum class PlayerType {
     MODERN,
     VINTAGE,
     CLASSIC,
+    // Appended: portable settings store the ordinal.
+    DUAL_GREEN,
+    DUAL_RED,
 }
 
 enum class MiniPlayerType {
