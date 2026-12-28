@@ -670,9 +670,8 @@ internal fun MiniPlayerCard(
                 }
         }
     }
-    val backgroundColor = if (useSolidBlackMiniPlayer) Color.Black else MaterialTheme.colorScheme.surfaceContainer
-    val contentColor =
-        if (useSolidBlackMiniPlayer || useGradientMiniPlayer || useBlurMiniPlayer) Color.White else MaterialTheme.colorScheme.onSurface
+    val backgroundColor = if (useSolidBlackMiniPlayer) Color.Black else Color(0xFF0D3136)
+    val contentColor = Color.White
     val secondaryContentColor = contentColor.copy(alpha = 0.7f)
     val buttonBorderColor = contentColor.copy(alpha = 0.3f)
     val interactionSource = remember { MutableInteractionSource() }
@@ -702,7 +701,7 @@ internal fun MiniPlayerCard(
         if (useDesktopLayout) {
             0.dp
         } else if (isModern) {
-            miniPlayerHeight / 2
+            10.dp
         } else {
             16.dp
         }
