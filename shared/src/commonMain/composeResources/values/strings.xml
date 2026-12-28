@@ -318,6 +318,8 @@
     <string name="playlist_cover_update_failed">Could not update playlist cover</string>
     <!-- Translators: Imperative action label for create playlist in the player menu and Library. -->
     <string name="create_playlist">Create playlist</string>
+    <string name="create_tab">Create</string>
+    <string name="your_library">Your Library</string>
     <!-- Translators: Error message about could not create playlist; retained for translation compatibility but not currently referenced by app code. %1$s is the error details. -->
     <!-- Translators: Error message about playlist name empty in the Android app. -->
     <string name="error_playlist_name_empty">Playlist name cannot be empty.</string>
