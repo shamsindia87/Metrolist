@@ -35,6 +35,9 @@ sealed class Screen : NavKey {
     data object Settings : Screen()
 
     @Serializable
+    data object CreatePlaylist : Screen()
+
+    @Serializable
     data class SettingsPage(
         val page: SettingsPageId,
         val launchId: Long = 0L,
